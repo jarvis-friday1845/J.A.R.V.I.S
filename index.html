@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>J.A.R.V.I.S. MASTER COMMAND INTERFACE</title>
+    <!-- Stable Tailwind CSS Engine Framework -->
+    <script src="https://jsdelivr.net"></script>
+    <!-- MediaPipe Core Tracking Frameworks -->
+    <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+    <script src="https://jsdelivr.net" crossorigin="anonymous"></script>
+    <style>
+        .holo-border { border: 1px solid rgba(6, 182, 212, 0.4); box-shadow: 0 0 15px rgba(6, 182, 212, 0.2); }
+        .holo-text { color: #06b6d4; text-shadow: 0 0 8px rgba(6, 182, 212, 0.6); }
+        .draggable { position: absolute; touch-action: none; user-select: none; transition: transform 0.1s ease; }
+        .panel-header { background: linear-gradient(90deg, rgba(6,182,212,0.15) 0%, rgba(15,23,42,0.8) 100%); }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 overflow-hidden font-mono h-screen w-screen p-4 select-none">
+
+    <!-- Top Status HUD -->
+    <header class="w-full flex justify-between items-center border-b border-cyan-500/30 pb-2 mb-4">
+        <div class="flex items-center gap-3">
+            <div class="w-2.5 h-2.5 bg-cyan-500 rounded-full animate-ping"></div>
+            <h1 class="text-lg font-bold tracking-widest holo-text">J.A.R.V.I.S. // ARCHITECT CORE</h1>
+        </div>
+        <div id="gesture-status" class="bg-cyan-500/10 px-4 py-1 rounded border border-cyan-500/40 text-xs font-bold holo-text tracking-wider">
+            GESTURE ENGINE: CALIBRATING...
+        </div>
+    </header>
+
+    <!-- Master Workspace Grid -->
+    <main id="workspace" class="relative w-full h-[calc(100vh-80px)]">
+        
+        <!-- Panel 1: Voice Intel Core -->
+        <div id="p1" class="draggable holo-border bg-slate-900/90 rounded-lg w-80 h-[265px] left-4 top-4 z-10">
+            <div class="flex justify-between items-center panel-header p-2 rounded-t-lg border-b border-cyan-500/20 handle cursor-move">
+                <span class="text-[11px] font-bold tracking-wide holo-text">01 // VOICE INTEL CORE</span>
+                <button onclick="toggleCrop('p1')" class="text-[9px] bg-cyan-500/20 border border-cyan-500/30 px-1.5 py-0.5 rounded text-cyan-400 hover:bg-cyan-500/40 font-bold">CROP</button>
+            </div>
+            <div class="p-4 flex flex-col items-center justify-center h-48 space-y-4 content">
+                <button onclick="triggerJarvisVoice('Online and ready, sir. All telemetry arrays are locked online.')" 
+                        class="bg-cyan-500/20 border border-cyan-500/50 hover:bg-cyan-500/40 text-cyan-400 font-bold px-4 py-3 rounded-lg w-full text-xs transition duration-200 tracking-widest shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                    ENGAGE COGNITIVE STREAM
+                </button>
+                <div class="text-[10px] text-slate-400 text-center">Auto-Read Web Scanner Matrix: <span class="text-emerald-400 font-bold">ACTIVE</span></div>
+            </div>
+        </div>
+
+        <!-- Panel 2: Global Broadcast Wire -->
+        <div id="p2" class="draggable holo-border bg-slate-900/90 rounded-lg w-[420px] h-[265px] left-[350px] top-4 z-10">
+            <div class="flex justify-between items-center panel-header p-2 rounded-t-lg border-b border-cyan-500/20 handle cursor-move">
+                <span class="text-[11px] font-bold tracking-wide holo-text">02 // GLOBAL WIRE SCANNER</span>
+                <button onclick="toggleCrop('p2')" class="text-[9px] bg-cyan-500/20 border border-cyan-500/30 px-1.5 py-0.5 rounded text-cyan-400 hover:bg-cyan-500/40 font-bold">CROP</button>
+            </div>
+            <div id="news-feed" class="p-3 content h-48 overflow-y-auto space-y-2 text-[10px]">
+                <div class="text-cyan-400/70 border-b border-cyan-500/10 pb-1">[SYSTEM] Syncing with global satellite wire services...</div>
+            </div>
+        </div>
+
+        <!-- Panel 3: Geographic Map Trajectory -->
+        <div id="p3" class="draggable holo-border bg-slate-900/90 rounded-lg w-96 h-[265px] left-[785px] top-4 z-10">
+            <div class="flex justify-between items-center panel-header p-2 rounded-t-lg border-b border-cyan-500/20 handle cursor-move">
+                <span class="text-[11px] font-bold tracking-wide holo-text">03 // GEOGRAPHIC TRAJECTORY</span>
+                <button onclick="toggleCrop('p3')" class="text-[9px] bg-cyan-500/20 border border-cyan-500/30 px-1.5 py-0.5 rounded text-cyan-400 hover:bg-cyan-500/40 font-bold">CROP</button>
+            </div>
+            <div class="p-4 content space-y-3">
+                <div class="flex gap-2">
+                    <input type="text" id="map-search" placeholder="Enter target coordinates..." class="bg-slate-950 border border-cyan-500/30 text-xs px-2 py-1.5 rounded w-full focus:outline-none focus:border-cyan-400 text-cyan-400 font-mono">
+                    <button onclick="triggerMapSearch()" class="bg-cyan-500/20 border border-cyan-500/40 text-[11px] px-3 rounded hover:bg-cyan-500/40 text-cyan-400 font-bold">SCAN</button>
+                </div>
+                <div id="map-display" class="bg-slate-950 border border-cyan-500/20 h-32 rounded flex items-center justify-center text-[10px] text-cyan-500/40 font-bold text-center p-2">
+                    GRID TELEMETRY STANDBY // AWAITING GEO TRACKING COMMANDS
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 4: System Metrics Diagnostics -->
+        <div id="p4" class="draggable holo-border bg-slate-900/90 rounded-lg w-80 h-[265px] left-4 top-[290px] z-10">
+            <div class="flex justify-between items-center panel-header p-2 rounded-t-lg border-b border-cyan-500/20 handle cursor-move">
+                <span class="text-[11px] font-bold tracking-wide holo-text">04 // HARDWARE TELEMETRY</span>
+                <button onclick="toggleCrop('p4')" class="text-[9px] bg-cyan-500/20 border border-cyan-500/30 px-1.5 py-0.5 rounded text-cyan-400 hover:bg-cyan-500/40 font-bold">CROP</button>
+            </div>
+            <div class="p-4 content space-y-4 text-[11px]">
+                <div class="flex justify-between items-center">
+                    <span>CORE LATENCY CYCLE:</span>
+                    <span id="fps-counter" class="text-cyan-400 font-bold">60 FPS</span>
+                </div>
+                <div class="w-full bg-slate-950 rounded-full h-1.5 border border-cyan-500/20 overflow-hidden">
+                    <div class="bg-cyan-400 h-full w-[42%] animate-pulse"></div>
+                </div>
+                <div class="flex justify-between items-center">
+                    <span>ENERGY BANK STORAGE:</span>
+                    <span id="battery-status" class="text-cyan-400 font-bold">COMPUTING...</span>
+                </div>
+                <div class="flex justify-between items-center border-t border-cyan-500/10 pt-4 text-[10px] text-slate-400">
+                    <span>MASTER ARCHITECT ID:</span>
+                    <span class="text-emerald-400 font-bold tracking-widest">SOHAN BISWAS</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Panel 5: Matrix Data Flow Log -->
+        <div id="p5" class="draggable holo-border bg-slate-900/90 rounded-lg w-[796px] h-[265px] left-[350px] top-[290px] z-10">
+            <div class="flex justify-between items-center panel-header p-2 rounded-t-lg border-b border-cyan-500/20 handle cursor-move">
+                <span class="text-[11px] font-bold tracking-wide holo-text">05 // MATRIX STREAM DATA LOG</span>
+                <button onclick="toggleCrop('p5')" class="text-[9px] bg-cyan-500/20 border border-cyan-500/30 px-1.5 py-0.5 rounded text-cyan-400 hover:bg-cyan-500/40 font-bold">CROP</button>
+            </div>
+            <div id="matrix-logs" class="p-3 content h-48 overflow-y-auto font-mono text-[9px] text-emerald-500/80 space-y-1">
+                <div>[SYSTEM INITIALIZED] Standby matrix locked to Sohan Biswas credentials...</div>
+            </div>
+        </div>
+
+        <!-- Floating Camera HUD (MediaPipe Window) -->
+        <div class="absolute bottom-4 right-4 w-44 h-32 holo-border rounded-lg bg-slate-950 overflow-hidden z-50">
+            <video id="webcam" class="w-full h-full object-cover opacity-30 scale-x-[-1]" autoplay playsinline></video>
+            <canvas id="gesture-canvas" class="absolute top-0 left-0 w-full h-full scale-x-[-1] pointer-events-none"></canvas>
+            <div class="absolute bottom-1 left-1 text-[8px] tracking-widest bg-slate-900/80 px-1.5 py-0.5 text-cyan-400 rounded border border-cyan-500/20">OPTIC EYE</div>
+        </div>
+
+    </main>
+
+    <!-- Native App Core Automation Script -->
+    <script>
+        function logData(msg) {
+            const container = document.getElementById('matrix-logs');
+            const entry = document.createElement('div');
+            entry.innerText = `[${new Date().toLocaleTimeString()}] ${msg}`;
+            container.appendChild(entry);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // --- Fish Audio Native Stream Configuration Node ---
+        async function triggerJarvisVoice(textToSpeak) {
+            logData("Initiating secure audio upload package via Fish Audio API pipeline...");
+            
+            const lowercaseText = textToSpeak.toLowerCase();
+            if (lowercaseText.includes('founder') || lowercaseText.includes('creator') || lowercaseText.includes('who made you')) {
+                textToSpeak = "You did, sir! Sohan Biswas is my founder, creator, and master architect.";
+            }
+
+            // Secure Fish Audio Tokens Structure
+            const FISH_API_KEY = "sk-fish-e9tOsJiNkc2aIEYE7cR0EYYU_sWMxQiUzDQTYym9noI";
+            const CHOSEN_VOICE_ID = "5300d832d20e4b8584afb95f19db1d63"; 
+
+
